@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almost Purrfect</title>
+
+  <!-- both fonts in one request. deleting these 3 lines just falls back
+       to the default fonts, nothing else breaks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- header band -->
+  <header class="band band-top">
+    <h1 class="logo"><span class="paw" aria-hidden="true">🐾</span>Almost Purrfect<span class="paw" aria-hidden="true">🐾</span></h1>
+    <p class="tagline">A little room that refuses to stay perfect.</p>
+  </header>
+
+  <!-- main content -->
+  <main class="page">
+    <p class="instruction" id="instruction" aria-live="polite">Can we make Mochi&rsquo;s room absolutely perfect?</p>
+
+    <!-- screen reader announcements -->
+    <p class="visually-hidden" id="announcer" aria-live="polite"></p>
+
+    <!-- the room. everything inside is in % so it scales together -->
+    <div class="scene" id="scene">
+      <img class="room" src="assets/bedroom_background.png" alt="Mochi's bedroom">
+
+      <!-- shows where the object goes while you drag it -->
+      <div class="drop-target" id="dropTarget" aria-hidden="true"></div>
+
+      <button class="object" id="rug" data-object="rug" aria-label="Rug, in place.">
+        <img src="assets/rug_neat.png" alt="">
+      </button>
+
+      <button class="object" id="picture" data-object="picture" aria-label="Picture frame, out of place. Tap it or press Enter to put it back.">
+        <img src="assets/picture_crooked.png" alt="">
+      </button>
+
+      <button class="object" id="vase" data-object="vase" aria-label="Flower vase, in place.">
+        <img src="assets/vase_upright.png" alt="">
+      </button>
+
+      <button class="object" id="books" data-object="books" aria-label="Books, in place.">
+        <img src="assets/books_neat.png" alt="">
+      </button>
+
+      <!-- mochi reacts but you can't drag her -->
+      <div class="mochi" id="mochi">
+        <img src="assets/mochi_sleeping.png" alt="Mochi, curled up asleep">
+      </div>
+    </div>
+
+    <p class="hint" id="hint" aria-live="polite"></p>
+
+    <!-- tabindex -1 so focus lands here and not on the button
+         (otherwise pressing space restarts it by accident) -->
+    <div class="ending" id="ending" tabindex="-1">
+      <p class="ending-main">The more you tried to fix, the more there was to fix.</p>
+      <p class="ending-sub">Let go of the need to control everything, so it no longer controls you.</p>
+      <p class="ending-sub">There&rsquo;s freedom in letting things be.</p>
+      <button class="again" id="again">Play Again</button>
+    </div>
+  </main>
+
+  <!-- footer band -->
+  <footer class="band band-bottom">
+    <p class="logo logo-small"><span class="paw" aria-hidden="true">🐾</span>Almost Purrfect<span class="paw" aria-hidden="true">🐾</span></p>
+    <p>CCT360 &mdash; Expressive Interfaces</p>
+    <p class="footer-note">The interface is the message.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
