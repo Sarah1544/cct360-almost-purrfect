@@ -71,8 +71,8 @@ const CHAOS_LINES = [
   'This was tidy. I watched it be tidy.'
 ];
 
-const INACTIVITY_MS = 3000;    // stop for this long and the ending happens
-const SETTLE_AFTER_MS = 900;   // room starts calming down before that, so you notice
+const INACTIVITY_MS = 4000;    // stop for this long and the ending happens
+const SETTLE_AFTER_MS = 2500;  // room starts calming before that so you notice
 const HINT_AFTER_MS = 12000;   // backup timer for the hint
 const MAX_MISSES = 5;          // too many misses and it just ends
 
